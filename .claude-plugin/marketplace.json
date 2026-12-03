@@ -5,14 +5,14 @@
     "url": "https://luasai.app"
   },
   "description": "Bring Luasai’s partner intelligence into Claude. Find relevant reseller partners for your target accounts, explore your opportunity pipeline, and enrich account lists.",
-  "version": "0.3.20",
+  "version": "0.3.21",
   "plugins": [
     {
       "name": "luasai",
       "displayName": "Luasai",
       "source": "./plugins/luasai",
       "description": "Bring Luasai’s partner intelligence into Claude. Find relevant reseller partners for your target accounts, explore your opportunity pipeline, and enrich account lists.",
-      "version": "0.3.20",
+      "version": "0.3.21",
       "author": {
         "name": "Luasai LLC",
         "url": "https://luasai.app"

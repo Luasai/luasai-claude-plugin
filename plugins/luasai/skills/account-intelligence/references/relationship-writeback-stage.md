@@ -9,8 +9,7 @@ workbook: this later stage may run for already-frozen rows while other rows are
 still unresolved or incomplete. It adds no research, no second recovery pass and
 no retry of its own beyond the identity rules already approved for those rows. The
 identity-stage state machine, the candidate budget, and the client decision
-receipts live in `account-list-workflow.md` and
-`identity-and-source-boundaries.md`; keep the frozen per-row identity from that
+receipts live in `bounded-account-list-workflow.md`; keep the frozen per-row identity from that
 stage and never revise it because a later relationship result is more
 commercially convenient.
 
@@ -28,10 +27,8 @@ Preflight each operation, not the whole module.
 - Writing identity results only — with no relationship retrieval — needs the
   approved artifact workflow and none of these relationship tools.
 
-`luasai_graph_prepare_organization_choices` is the normal identity-stage
-preparation step; the lower-level `luasai_graph_organization_candidates` stays
-available for an explicit operator investigation. Neither is a relationship
-tool. A missing capability an operation actually needs is a clean preflight
+Identity recommendation and bounded preparation are not relationship tools. A
+missing capability an operation actually needs is a clean preflight
 failure, and it never relaxes the identity decision already frozen.
 
 ## 4. Retrieve relationships
