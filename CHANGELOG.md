@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.21 — 2026-12-03
+
+- Use Claude’s native OAuth connector exclusively; remove the operator-only account investigation and explicit evidence-token handling from the distributed skill.
+- Keep account recommendations, bounded account preparation and operating-name corroboration, requested partner workflows, and the existing remotely hosted MCP configuration.
+
 ## 0.3.20 — 2026-10-27
 
 - Align listing copy, starter prompts, and branding with the approved OpenAI v1.0.3 listing, replacing only ChatGPT with Claude.

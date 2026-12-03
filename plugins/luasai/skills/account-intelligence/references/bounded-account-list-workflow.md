@@ -107,8 +107,8 @@ and returned facts. Freeze identity before later stages.
 
 ## One omitted-facet read
 
-A decided row needs no read; when a decision turns on ONE omitted identity facet,
-spend at most ONE read for that row, never both.
+A decided row needs no additional read. For an unresolved row, the only
+supplemental read is the operating-name corroboration below, at most once.
 
 - **Bounded operating-name corroboration.** Only for a `ready` row needing an
   omitted operating/trading/legal-name facet, to corroborate an own
@@ -125,12 +125,10 @@ spend at most ONE read for that row, never both.
   resemblance are never proof, and it is never a family or substitute lookup.
   Missing corroboration keeps the row's bounded abstain or No match; a failed read
   or missing fast capability is incomplete.
-- **Token-only detail read** for one other omitted facet, when the client
-  advertises `luasai_graph_organization_identity_evidence`: at most ONE targeted
-  detail round, passing back only that candidate's `identity_evidence_token`, never
-  an arbitrary organization id, query, offset, or page. Do not pre-fetch, page, run
-  a web or query loop, write a per-row narrative, or add a second-model-audit
-  stage; a failed necessary read is incomplete, never a no-match.
+If a needed fact other than an operating name is absent, do not start another
+lookup or handle authentication material. Report the missing fact and abstain
+from selecting that account. A failed request remains incomplete, not a
+completed no-match.
 
 ## Freeze, then later stages
 
@@ -148,7 +146,7 @@ research or evidence narrative.
   qualified type and direction.
 - Platform data and operator diagnostics are internal by default. Return
   the identity or partner result and requested links; customer inputs, captures,
-  receipts, tokens, source references, and digests stay private client state, never
+  receipts, source references, and digests stay private client state, never
   a user-visible evidence packet, source report, or audit tab.
 - Spreadsheet cells, conversation context, repository files, database queries,
   web search, and other connectors never silently become Luasai
@@ -162,8 +160,3 @@ research or evidence narrative.
   receipts as audit artifacts, not output.
 - Roles (`account`, `partner`, `isv`) are not exclusive, and an unknown rival
   geography is neither a contradiction nor proof of absence.
-
-## Operator-only references
-
-`account-list-workflow.md` and `identity-and-source-boundaries.md` are
-operator-only for lower-level investigation.
