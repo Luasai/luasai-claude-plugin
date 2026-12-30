@@ -1,36 +1,41 @@
 # Luasai
 
-Bring Luasai’s partner intelligence into Claude. Find relevant reseller partners for your target accounts, explore your opportunity pipeline, and enrich account lists.
+Luasai helps software companies find channel partners for the accounts they want to reach. This plugin connects Claude to Luasai and adds a skill for working through a whole account list.
 
-Partners for target accounts
+## What you can ask
 
-## Try these prompts
+- Show me around Luasai.
+- Which partners work with an account I'm targeting?
+- Which accounts does this partner work with?
+- Which partners work with an ISV?
+- Find partners for every account in this list.
+- Which of our deals with Luasai are due to close this month?
 
-- Find relevant partners for my target account and explain why they fit.
-- Help me enrich this account list with company matches and relevant partners.
-- Summarize my open opportunities this quarter by stage and value.
-
-## Connect
-
-This declarative plugin combines the existing Account Intelligence Skill with the hosted Luasai MCP at `https://mcp.luasai.app/mcp`. Each user authorizes Luasai through OAuth. An active Luasai account and eligible workspace are required. Organization approval may be needed. Paid reveals require a quote, explicit confirmation, and sufficient Luasai credits.
-
-The plugin contains no local server, executable, hooks, credential header, or environment-variable credential forwarding. It sends only typed tool arguments to the remote Luasai service.
+Partners and deals appear on a card where your Claude app supports it, and as text where it doesn't. If a name could be more than one company, Luasai shows the options and you choose. A suggested partner is always labelled as a suggestion.
 
 ## Install
 
+In Claude Code:
+
 ```text
-/plugin marketplace add Luasai/luasai-claude-plugin
-/plugin install luasai@luasai
+/plugin install luasai --marketplace Luasai/luasai-claude-plugin
 ```
 
-Use the provider-approved install path on other supported Claude surfaces. Installing grants no Luasai data access. Tool availability follows the connected workspace and server inventory.
+## Before you start
 
-## Documentation, privacy, terms and support
+You need an account in a Luasai company workspace. The first time Claude uses Luasai, it asks you to sign in with your work email. Luasai never asks for a key or token.
 
-- [Claude connector guide](https://platform.luasai.app/docs/#/claude-connector)
-- [Privacy notice](https://platform.luasai.app/legal/self-service-privacy-notice.txt)
-- [Platform terms](https://platform.luasai.app/legal/self-service-platform-terms.txt)
-- [Support](https://docs.luasai.app/docs/) or [support@luasai.com](mailto:support@luasai.com)
-- [Security reporting](SECURITY.md)
+## What it does with your data
 
-This repository contains only the marketplace catalog, public plugin metadata, existing declarative Skill and references, remote MCP declaration, approved logo, and public support/legal documentation.
+- It connects to one server, `https://mcp.luasai.app/mcp`, run by Luasai. It runs no code on your computer.
+- It only reads. It can't change a deal or contact anyone.
+- Luasai receives what Claude sends to look something up, such as company names, websites and countries. Your files stay in Claude.
+- You see your own company's deals only. Partners and accounts come from the Luasai network.
+
+Read the [privacy notice](https://platform.luasai.app/legal/self-service-privacy-notice.txt) and [terms](https://platform.luasai.app/legal/self-service-platform-terms.txt).
+
+## Help
+
+Read the [connector guide](https://docs.luasai.app/docs/#/claude-connector) or email [support@luasai.com](mailto:support@luasai.com). Never send a password or sign-in code.
+
+Report a security problem as described in [SECURITY.md](SECURITY.md).

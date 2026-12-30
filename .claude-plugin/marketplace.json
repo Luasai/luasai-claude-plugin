@@ -2,30 +2,31 @@
   "name": "luasai",
   "owner": {
     "name": "Luasai LLC",
-    "url": "https://luasai.app"
+    "url": "https://luasai.com"
   },
-  "description": "Bring Luasai’s partner intelligence into Claude. Find relevant reseller partners for your target accounts, explore your opportunity pipeline, and enrich account lists.",
-  "version": "0.3.21",
+  "description": "Find channel partners for your target accounts, and match a whole account list in one go.",
+  "version": "0.4.0",
   "plugins": [
     {
       "name": "luasai",
       "displayName": "Luasai",
       "source": "./plugins/luasai",
-      "description": "Bring Luasai’s partner intelligence into Claude. Find relevant reseller partners for your target accounts, explore your opportunity pipeline, and enrich account lists.",
-      "version": "0.3.21",
+      "description": "Find channel partners for your target accounts, and match a whole account list in one go.",
+      "version": "0.4.0",
       "author": {
         "name": "Luasai LLC",
-        "url": "https://luasai.app"
+        "url": "https://luasai.com"
       },
-      "homepage": "https://platform.luasai.app",
+      "homepage": "https://docs.luasai.app/docs/#/claude-connector",
       "repository": "https://github.com/Luasai/luasai-claude-plugin",
       "license": "Proprietary",
       "category": "productivity",
       "tags": [
-        "accounts",
         "partners",
-        "intelligence",
-        "mcp"
+        "channel",
+        "resellers",
+        "accounts",
+        "sales"
       ]
     }
   ]

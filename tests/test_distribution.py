@@ -7,16 +7,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "luasai"
 SKILL = PLUGIN / "skills" / "account-intelligence"
-REFERENCES = SKILL / "references"
 
 class Distribution(unittest.TestCase):
     def test_only_public_skill_files_ship(self):
         self.assertEqual(
             {p.relative_to(PLUGIN).as_posix() for p in PLUGIN.rglob("*") if p.is_file()},
-            {".claude-plugin/plugin.json", ".mcp.json", "assets/luasai.png",
-             "skills/account-intelligence/SKILL.md",
-             "skills/account-intelligence/references/bounded-account-list-workflow.md",
-             "skills/account-intelligence/references/relationship-writeback-stage.md"},
+            {".claude-plugin/icon.png", ".claude-plugin/plugin.json", ".mcp.json", "LICENSE", "README.md",
+             "skills/account-intelligence/SKILL.md"},
         )
         self.assertFalse(any(p.is_symlink() for p in PLUGIN.rglob("*")))
 
@@ -36,21 +33,12 @@ class Distribution(unittest.TestCase):
         for p in SKILL.rglob("*.md"):
             with self.subTest(path=p.name):
                 self.assertIsNone(forbidden.search(p.read_text()))
-        router = (SKILL / "SKILL.md").read_text()
-        self.assertIn("own OAuth", router)
-        self.assertIn("reconnect in Claude", router)
 
-    def test_account_match_and_requested_partner_workflows_remain(self):
-        router = (SKILL / "SKILL.md").read_text()
-        for name in ("luasai_graph_recommend_accounts", "luasai_graph_prepare_organization_choices"):
-            self.assertIn(name, router)
-        bounded = (REFERENCES / "bounded-account-list-workflow.md").read_text()
-        self.assertIn("luasai_graph_organization_candidates", bounded)
-        self.assertIn("execution-incomplete", router)
-        workflow = (REFERENCES / "relationship-writeback-stage.md").read_text()
-        for name in ("luasai_graph_search", "luasai_graph_reveal", "account_input_refs"):
-            self.assertIn(name, workflow)
-        self.assertIn("approval flow", workflow)
+    def test_skill_names_only_current_tools(self):
+        skill = (SKILL / "SKILL.md").read_text()
+        self.assertEqual(set(re.findall(r"luasai_\w+", skill)), {"luasai_find_companies", "luasai_match_partners"})
+        for p in PLUGIN.rglob("*.md"):
+            self.assertIsNone(re.search(r"\b(credits?|reveals?)\b", p.read_text(), re.I), p.name)
 
     def test_marketplace_versions_and_references_resolve(self):
         manifest = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())
@@ -61,9 +49,3 @@ class Distribution(unittest.TestCase):
         self.assertEqual({entry["version"], marketplace["version"]}, {version})
         self.assertIn(f'version: "{version}"', (SKILL / "SKILL.md").read_text())
         self.assertTrue((PLUGIN / manifest["icon"]).is_file())
-        for p in SKILL.rglob("*.md"):
-            for name in re.findall(r'`([a-z][a-z0-9/-]+\.md)`|\]\(([a-z][a-z0-9/-]+\.md)\)', p.read_text()):
-                name = next(n for n in name if n)
-                self.assertTrue((p.parent / name).is_file() or
-                    (REFERENCES / name).is_file() or (SKILL / name).is_file(),
-                    f"{p.name}: {name}")

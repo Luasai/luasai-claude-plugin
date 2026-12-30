@@ -1,24 +1,19 @@
 {
   "name": "luasai",
-  "version": "0.3.21",
-  "description": "Bring Luasai’s partner intelligence into Claude. Find relevant reseller partners for your target accounts, explore your opportunity pipeline, and enrich account lists.",
+  "displayName": "Luasai",
+  "version": "0.4.0",
+  "description": "Find channel partners for your target accounts, and match a whole account list in one go.",
   "author": {
     "name": "Luasai LLC",
-    "url": "https://luasai.app"
+    "url": "https://luasai.com"
   },
-  "homepage": "https://platform.luasai.app",
+  "homepage": "https://docs.luasai.app/docs/#/claude-connector",
   "repository": "https://github.com/Luasai/luasai-claude-plugin",
   "license": "Proprietary",
-  "displayName": "Luasai",
-  "icon": "./assets/luasai.png",
-  "documentationUrl": "https://platform.luasai.app/docs/#/claude-connector",
-  "supportUrl": "https://docs.luasai.app/docs/",
+  "keywords": ["partners", "channel", "resellers", "accounts", "sales"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://docs.luasai.app/docs/#/claude-connector",
+  "supportUrl": "https://docs.luasai.app/docs/#/claude-connector",
   "privacyPolicyUrl": "https://platform.luasai.app/legal/self-service-privacy-notice.txt",
-  "termsOfServiceUrl": "https://platform.luasai.app/legal/self-service-platform-terms.txt",
-  "keywords": [
-    "accounts",
-    "partners",
-    "intelligence",
-    "mcp"
-  ]
+  "termsOfServiceUrl": "https://platform.luasai.app/legal/self-service-platform-terms.txt"
 }

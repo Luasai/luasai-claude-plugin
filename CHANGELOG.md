@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-30
+
+- Replace the skill and its references with one short skill for matching an account list and finding partners.
+- Match the current Luasai tools, which only read. Credits, quotes and reveals are gone.
+- Add a README, license and icon inside the plugin folder.
+
 ## 0.3.21 — 2026-12-03
 
 - Use Claude’s native OAuth connector exclusively; remove the operator-only account investigation and explicit evidence-token handling from the distributed skill.

@@ -1,143 +1,17 @@
 ---
 name: account-intelligence
-description: Populate or reconcile a spreadsheet, CSV, CRM export, or pasted account list with governed Luasai organization profiles and partner relationships. Use for multi-row account intelligence and writeback; not for one-company graph questions, internal data ingestion, or canonical data repair.
+description: Match a spreadsheet, CSV, CRM export or pasted list of accounts to companies in Luasai and find partners for each one. Use for lists and for writing results back to a file. For one account, just ask Luasai.
 metadata:
-  short-description: Enrich account lists with Luasai intelligence
-  version: "0.3.21"
+  short-description: Match an account list and find partners
+  version: "0.4.0"
 ---
-
-## Shared account recommendation precedence
-
-When `luasai_graph_recommend_accounts` is advertised, use it for the identity stage instead of client-owned candidate selection in the references below. Send every physical row's stable `input_id` and exact supplied `name` with only that row's own supplied `known_domains`/`aliases`; an actual headquarters clue only as `hq_country`; and an actual supplied billing or source country as `source_country` only when the advertised schema publishes that field. Normalize every supplied country literal to a supported ISO2 code (`UK` → `GB`) and never infer a country from the account, a candidate, the workspace, or the market — market is not HQ, and `source_country` is soft billing/source location only, never a headquarters claim or a retrieval hint. An explicitly supplied additional or parent account is its own ordinary lookup with its own clues: never inherit the child row's country and never expand the family. Send at most 20 rows per call, at most two in flight. Trust the authoritative matched canonical `organization_id`; a completed `no_match` is bounded, while `execution_incomplete` is never a No match — retry it within the existing bounds and report the row pending or errored when it still does not complete. Do not silently replace a recommendation with a candidate or parent, and start no open-ended research. Retain the decision id and reason. Then use the existing relationship/reveal/writeback stage. When recommendation is unavailable, use only the bounded preparation workflow below.
 
 # Luasai Account Intelligence
 
-Use the Luasai MCP, and — only when an artifact is actually processed or
-written — the customer's approved file or spreadsheet capability. The Luasai
-tools supply governed organization and relationship intelligence; the client
-agent selects identities, applies the user's partner criteria, and writes the
-client-owned artifact when a written output is requested.
+1. **Read the list.** Keep every row and its order. Give each row its own `input_id`. Include a website, other names and headquarters country when the file has them. They make matching more reliable. Never add a guess as if it came from the file.
+2. **Find the companies.** Send the rows to `luasai_find_companies`, as many as one call allows. Rows that point to the same company stay separate in the file.
+3. **Settle the rest with the user.** Where the answer offers options, show them and let the user choose. Where there's no match, ask for a website or full company name. Never pick one yourself. A failed call isn't a “no match”, so try that part once more. If it fails again, say which rows are unfinished.
+4. **Match partners, if asked.** Send up to 25 accounts at a time to `luasai_match_partners` with their `input_ids`. Keep the returned order. A suggested partner has no recorded connection to the account.
+5. **Hand it back.** In chat, leave Luasai's cards as they are and show the returned `chat` text under them. Where there is no card, show the answer as written. For a file, send `mode: "raw"` on every call so no cards appear, use the user's approved spreadsheet tool, keep their original columns, and add the matched company and website. If you matched partners, add the partner and country too, with a column that says “Suggested” or gives the connection. Never write a suggestion as a connection. Reopen the file to check every row is there before saying it's finished. Leave Luasai IDs out unless asked.
 
-This Skill is instructions and references only. It does not contain a Luasai
-client, credentials, executable, hook, or local MCP server. For multi-row
-discovery every successfully completed row ends in exactly one state: **Matched
-— [platform account] [scope]**, or **No match — [reason]**. There is no terminal
-review state. A transport, authorization, upstream, or client-state failure
-takes precedence and stays incomplete; it is excluded from the completed totals,
-and the run is not complete until it is recovered.
-
-## Stages
-
-Load only the stage you are executing, so a single-identity lookup stays small.
-
-1. **Identity stage (default).** Every account lookup begins here. Read and
-   follow
-   [references/bounded-account-list-workflow.md](references/bounded-account-list-workflow.md)
-   before you make any Luasai candidate or identity-lookup tool call — not
-   merely before choosing an organization. It is the complete default identity
-   reference: the physical-cell and stable-`input_id` rules, the typed-clue and
-   `alternate_query` rules, the one bounded preparation call and its fixed
-   limits, the one-batch own-ID-or-abstain selection, the bounded operating-name
-   corroboration, the source/tenant/identity boundaries, the binary outcomes, and the
-   execution-incomplete split all live there. Freeze one platform account ID or
-   one no-match per physical row before any later stage. If this module cannot
-   be loaded, the identity work stays incomplete and is never a No match.
-2. **Relationship, reveal, and writeback stage (only when requested).** When the
-   user has actually asked for partner relationships, a paid reveal, or a
-   written output, additionally read and follow
-   [references/relationship-writeback-stage.md](references/relationship-writeback-stage.md).
-   An identity-only lookup does not read it.
-
-## Required capabilities
-
-Load only the capabilities the operation you are performing actually needs.
-
-- **Identity preparation (identity stage, default).**
-  `luasai_graph_prepare_organization_choices` is the supported normal
-  preparation operation and is required. Preflight it once per run; when it is
-  missing, the identity work stays incomplete and never silently degrades into
-  an open-ended candidate research loop.
-  The compact candidate search is used only for the bounded operating-name
-  corroboration described in the default reference.
-- **Opening, processing, or writing a file or spreadsheet.** The provider's
-  approved native artifact workflow is required whenever a file or spreadsheet
-  is opened, processed, or written — including identity-only sheet work. It is
-  not required for a chat-only lookup.
-- **Chat-only lookup.** A lookup answered from a pasted list with no file
-  opened needs no artifact workflow.
-- **Requested relationship retrieval.** `luasai_graph_search` is required only
-  when the user requests partner relationships.
-- **Saved relationships and reveal.** `luasai_graph_revealed_relationships` is
-  used only when saved results may exist, and `luasai_graph_reveal` only for the
-  relationships actually needed, after the server quote and the existing client
-  approval flow.
-- **Identity-results-only writeback.** Writing identity results needs the
-  approved artifact workflow but not `luasai_graph_search`,
-  `luasai_graph_revealed_relationships`, or `luasai_graph_reveal`.
-
-`luasai_graph_report_data_issue` is an optional QA follow-up. If a capability an
-operation actually needs is unavailable, complete only the supported work and
-report the exact blocker. Do not replace Luasai with a database query,
-repository data, or web research.
-
-## Normal workflow (bounded preparation)
-
-The supported normal path is short and lives in
-`references/bounded-account-list-workflow.md`; read it in full before the first
-tool call. In outline: read the source artifact once, preserving every tab and
-physical ID; extract only the literal supplied clues into the row's typed
-fields; preserve the original names; send a bounded source-grounded
-`alternate_query` with basis `name_variant` only when a compound or overlong
-cell needs it; submit at most 20 rows per call to
-`luasai_graph_prepare_organization_choices`; select exactly one returned
-`organization_id` or an abstention per physical row in a single batch from your
-own facts and the source context, never treating the server's retrieval score
-as confidence; allow one bounded read to corroborate an operating name when
-needed; and keep an execution-incomplete row separate —
-it is never a No match by default. The preparation returns a bounded shortlist
-(at most three candidates per executed stage), never a full-corpus search or an
-absence proof.
-
-## Connection and authentication
-
-Use only the Luasai connector that Claude has authorized through its own OAuth
-flow. The plugin never obtains authentication material from a file, computer,
-shell, spreadsheet, or chat, and never passes it as a tool argument. If the
-connection is missing or expired, ask the user to reconnect in Claude; stop the
-affected work without falling back to another route.
-
-## Non-negotiable boundaries
-
-The identity guide states the identity rules in full. The entry-level points
-this router must itself carry are:
-
-- Preflight only the capabilities the operation needs. The preparation tool is
-  required when the recommendation tool is unavailable. Whenever a file or
-  spreadsheet is opened, processed, or written — including an identity-only
-  sheet pass — preflight and use the provider's approved native artifact
-  workflow, and stop before retrieving organization data if a needed capability
-  is missing. A chat-only lookup answered from a pasted list needs no artifact
-  workflow. Load and use the provider's approved spreadsheet or file workflow
-  before authoring; when a native artifact runtime is mandated, do not
-  substitute a generic library.
-- Keep the complete row and conversation context in the client agent, and send
-  only typed hints supported by the connected Luasai tool. Assign a stable
-  physical-row ID to every requested cell before calling Luasai; a supplied
-  parent, group, or other column value is its own ordinary lookup with its own
-  `input_id`, never a special parent mode and never an ownership fact.
-- Never call or recreate the internal `/publicv2/ai/orgs/resolve/batch` lane;
-  use only the advertised Luasai tool interfaces. Never treat organization roles
-  as exclusive.
-- When an artifact is processed or written, use only the file, spreadsheet, and
-  application capabilities approved in the customer's Claude workspace. Do not
-  install a local helper, execute bundled code, or move the source artifact to
-  an unapproved service. If Claude cannot safely preserve and reread the
-  requested format, stop at preflight and state the missing capability. Visual
-  inspection requires actually opening the rendered output, not inferring
-  quality from a successful save.
-- For requested artifact delivery, never claim completion from a tool trace
-  or draft workbook alone. Delivery requires saved-artifact reread, row
-  reconciliation, rendered-image review, and repair followed by a second
-  render and review when any visual defect is found. A chat-only identity
-  lookup completes with reconciled physical-row decisions and private client
-  decision receipts; it does not create an artifact.
+Never add a source, date, score or claim of proof to a connection.
