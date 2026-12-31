@@ -1,7 +1,7 @@
 {
   "name": "luasai",
   "displayName": "Luasai",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Find channel partners for your target accounts, and match a whole account list in one go.",
   "author": {
     "name": "Luasai LLC",

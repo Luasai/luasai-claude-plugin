@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 — 2026-12-31
+
+- The plugin image now matches the Luasai app: a white mark on navy.
+
 ## 0.4.1 — 2026-12-30
 
 - Move the icon to `assets/` so the directory can show it.

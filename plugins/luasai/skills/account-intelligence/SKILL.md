@@ -3,7 +3,7 @@ name: account-intelligence
 description: Match a spreadsheet, CSV, CRM export or pasted list of accounts to companies in Luasai and find partners for each one. Use for lists and for writing results back to a file. For one account, just ask Luasai.
 metadata:
   short-description: Match an account list and find partners
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # Luasai Account Intelligence
