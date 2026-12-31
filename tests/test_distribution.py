@@ -12,7 +12,7 @@ class Distribution(unittest.TestCase):
     def test_only_public_skill_files_ship(self):
         self.assertEqual(
             {p.relative_to(PLUGIN).as_posix() for p in PLUGIN.rglob("*") if p.is_file()},
-            {".claude-plugin/icon.png", ".claude-plugin/plugin.json", ".mcp.json", "LICENSE", "README.md",
+            {".claude-plugin/plugin.json", "assets/icon.png", ".mcp.json", "LICENSE", "README.md",
              "skills/account-intelligence/SKILL.md"},
         )
         self.assertFalse(any(p.is_symlink() for p in PLUGIN.rglob("*")))

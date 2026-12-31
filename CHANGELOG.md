@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 — 2026-12-30
+
+- Move the icon to `assets/` so the directory can show it.
+
 ## 0.4.0 — 2026-12-30
 
 - Replace the skill and its references with one short skill for matching an account list and finding partners.

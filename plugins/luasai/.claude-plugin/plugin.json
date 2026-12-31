@@ -1,7 +1,7 @@
 {
   "name": "luasai",
   "displayName": "Luasai",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Find channel partners for your target accounts, and match a whole account list in one go.",
   "author": {
     "name": "Luasai LLC",
@@ -11,7 +11,7 @@
   "repository": "https://github.com/Luasai/luasai-claude-plugin",
   "license": "Proprietary",
   "keywords": ["partners", "channel", "resellers", "accounts", "sales"],
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./assets/icon.png",
   "documentationUrl": "https://docs.luasai.app/docs/#/claude-connector",
   "supportUrl": "https://docs.luasai.app/docs/#/claude-connector",
   "privacyPolicyUrl": "https://platform.luasai.app/legal/self-service-privacy-notice.txt",

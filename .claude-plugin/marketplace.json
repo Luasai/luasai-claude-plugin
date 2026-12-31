@@ -5,14 +5,14 @@
     "url": "https://luasai.com"
   },
   "description": "Find channel partners for your target accounts, and match a whole account list in one go.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "plugins": [
     {
       "name": "luasai",
       "displayName": "Luasai",
       "source": "./plugins/luasai",
       "description": "Find channel partners for your target accounts, and match a whole account list in one go.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "author": {
         "name": "Luasai LLC",
         "url": "https://luasai.com"
